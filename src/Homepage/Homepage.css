@@ -4166,3 +4166,824 @@ body {
     }
 
 }
+
+
+/* ==========================================
+   INNER PAGES
+========================================== */
+
+.tb-inner-page {
+    width: 100%;
+    overflow: clip;
+}
+
+.tb-page-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 440px;
+    padding: 85px 5%;
+    background: var(--tb-beige);
+    text-align: center;
+    overflow: hidden;
+}
+
+.tb-page-hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    animation: tb-fade-up 0.8s ease both;
+}
+
+.tb-page-hero .tb-hero-label {
+    background: var(--tb-white);
+}
+
+.tb-page-hero h1 {
+    margin: 25px 0;
+    color: var(--tb-teal);
+    font-size: clamp(36px, 4.5vw, 62px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+}
+
+.tb-page-hero h1 span {
+    display: block;
+    margin-top: 7px;
+    color: var(--tb-dark-terracotta);
+}
+
+.tb-page-hero p {
+    max-width: 780px;
+    margin: 16px auto;
+    color: var(--tb-text);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.tb-page-hero .tb-decoration-one {
+    background: var(--tb-white);
+    opacity: 0.4;
+}
+
+.tb-page-hero .tb-decoration-two {
+    background: var(--tb-terracotta);
+    opacity: 0.12;
+}
+
+/* ==========================================
+   GRID LAYOUTS
+========================================== */
+
+.tb-two-column-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 1050px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.tb-two-column-grid .tb-information-card {
+    padding: 40px 30px;
+}
+
+.tb-inner-page .tb-information-card:nth-child(4)
+.tb-information-icon {
+    background: var(--tb-teal);
+    color: var(--tb-white);
+}
+
+.tb-inner-page .tb-information-card:nth-child(5)
+.tb-information-icon {
+    background: var(--tb-tan);
+    color: var(--tb-brown);
+}
+
+/* ==========================================
+   DECORATIVE EDUCATIONAL ICONS
+========================================== */
+
+.tb-section-symbols {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    max-width: 750px;
+    margin: 40px auto;
+}
+
+.tb-section-symbols > div {
+    display: grid;
+    place-items: center;
+    width: 110px;
+    height: 110px;
+    border-radius: 28px;
+    background: var(--tb-teal);
+    color: var(--tb-white);
+    box-shadow: 0 10px 25px rgba(61, 107, 107, 0.08);
+    transition: transform 0.3s ease;
+}
+
+.tb-section-symbols > div:hover {
+    transform: translateY(-7px) rotate(-5deg);
+}
+
+.tb-section-symbols > div:nth-child(2) {
+    background: var(--tb-yellow);
+    color: var(--tb-brown);
+}
+
+.tb-section-symbols > div:nth-child(3) {
+    background: var(--tb-terracotta);
+    color: var(--tb-white);
+}
+
+.tb-section-symbols > div:nth-child(4) {
+    background: var(--tb-tan);
+    color: var(--tb-brown);
+}
+
+/* ==========================================
+   CHECK LIST
+========================================== */
+
+.tb-check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 0;
+    list-style: none;
+}
+
+.tb-check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    color: var(--tb-text);
+    font-size: 15px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.tb-check-list li svg {
+    flex-shrink: 0;
+    margin-top: 4px;
+    color: var(--tb-dark-terracotta);
+}
+
+.tb-about-content .tb-check-list {
+    margin-left: 0;
+}
+
+/* ==========================================
+   CTA SECONDARY BUTTON
+========================================== */
+
+.tb-outline-light-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 23px;
+    border: 2px solid var(--tb-white);
+    border-radius: 50px;
+    background: transparent;
+    color: var(--tb-white);
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.5;
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.tb-outline-light-button:hover {
+    background: var(--tb-white);
+    color: var(--tb-teal);
+    transform: translateY(-3px);
+}
+
+/* ==========================================
+   EDUCATIONAL TOOLS - PRODUCT COLLECTION
+========================================== */
+
+.tb-product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 1300px;
+    margin: 40px auto 0;
+}
+
+.tb-product-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid rgba(178, 148, 112, 0.2);
+    border-radius: 25px;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.tb-product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(61, 107, 107, 0.12);
+}
+
+.tb-product-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--tb-beige);
+}
+
+.tb-product-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+}
+
+.tb-product-card:hover .tb-product-image img {
+    transform: scale(1.04);
+}
+
+.tb-product-card-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 27px;
+}
+
+.tb-product-card-content h3 {
+    margin: 0 0 14px;
+    color: var(--tb-teal);
+    font-size: 23px;
+    line-height: 1.4;
+}
+
+.tb-product-card-content > p {
+    margin: 0 0 20px;
+    color: var(--tb-text);
+    font-size: 14px;
+}
+
+.tb-product-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 10px 0 25px;
+}
+
+.tb-product-meta > div {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.tb-product-meta svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: var(--tb-dark-terracotta);
+}
+
+.tb-product-meta span {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: var(--tb-text);
+    font-size: 14px;
+}
+
+.tb-product-meta strong {
+    color: var(--tb-teal);
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.tb-product-card-content .tb-secondary-button {
+    width: 100%;
+    margin-top: auto;
+}
+
+.tb-empty-collection {
+    padding: 5px 0 20px;
+}
+
+/* ==========================================
+   INDIVIDUAL PRODUCT PAGE
+========================================== */
+
+.tb-back-link {
+    margin: 0 0 35px;
+}
+
+.tb-product-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 55px;
+}
+
+.tb-product-detail-grid > :only-child {
+    grid-column: 1 / -1;
+}
+
+.tb-product-detail-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 380px;
+    padding: 20px;
+    overflow: hidden;
+    border-radius: 30px;
+    background: var(--tb-beige);
+}
+
+.tb-product-detail-image img {
+    display: block;
+    width: 100%;
+    max-height: 550px;
+    object-fit: contain;
+}
+
+.tb-product-title {
+    margin: 0 0 25px;
+    color: var(--tb-teal);
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.2;
+}
+
+.tb-about-content .tb-product-subtitle {
+    margin: 0 0 12px;
+    color: var(--tb-brown);
+    font-size: 23px;
+}
+
+.tb-product-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.tb-product-gallery img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    border-radius: 20px;
+    background: var(--tb-white);
+}
+
+.tb-order-information {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.tb-order-information > div {
+    padding: 25px;
+    border: 1px solid rgba(178, 148, 112, 0.2);
+    border-radius: 20px;
+    background: #ffffff;
+    text-align: center;
+}
+
+.tb-order-information strong {
+    font-family: var(--tb-heading-font);
+    font-size: 20px;
+    color: var(--tb-teal);
+}
+
+.tb-order-information p {
+    margin: 10px 0 0;
+    color: var(--tb-text);
+    font-size: 15px;
+}
+
+/* ==========================================
+   PARENT GUIDANCE BOOKLET
+========================================== */
+
+.tb-guidance-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    align-items: center;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 40px auto 0;
+    padding: 40px;
+    background: var(--tb-beige);
+    border-radius: 30px;
+}
+
+.tb-guidance-visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 270px;
+    color: var(--tb-teal);
+}
+
+.tb-guidance-circle {
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: var(--tb-white);
+}
+
+.tb-guidance-visual > svg {
+    position: relative;
+    z-index: 2;
+}
+
+.tb-guidance-visual .tb-guidance-heart {
+    position: absolute;
+    top: 15%;
+    right: 12%;
+    color: var(--tb-terracotta);
+    animation: tb-float 4s ease-in-out infinite;
+}
+
+.tb-guidance-visual .tb-guidance-sparkle {
+    position: absolute;
+    bottom: 15%;
+    left: 12%;
+    color: var(--tb-brown);
+    animation: tb-float 5s ease-in-out infinite;
+}
+
+.tb-guidance-content h3 {
+    margin: 0 0 12px;
+    color: var(--tb-teal);
+    font-size: clamp(23px, 3vw, 32px);
+}
+
+.tb-guidance-content > p {
+    color: var(--tb-brown);
+    font-weight: 800;
+}
+
+.tb-guidance-content .tb-check-list {
+    margin-bottom: 0;
+}
+
+/* ==========================================
+   PROFESSIONAL NOTE
+========================================== */
+
+.tb-professional-note {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    max-width: 850px;
+    margin: 30px auto 0;
+    padding: 25px 30px;
+    border-radius: 20px;
+    background: var(--tb-white);
+    color: var(--tb-brown);
+}
+
+.tb-professional-note svg {
+    flex-shrink: 0;
+    color: var(--tb-dark-terracotta);
+}
+
+.tb-professional-note p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* ==========================================
+   CONTACT PAGE
+========================================== */
+
+.tb-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 25px;
+}
+
+.tb-contact-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    padding: 35px 25px;
+    border: 1px solid rgba(178, 148, 112, 0.2);
+    border-radius: 25px;
+    background: #ffffff;
+    text-align: center;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.tb-contact-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(61, 107, 107, 0.1);
+}
+
+.tb-contact-icon {
+    display: grid;
+    place-items: center;
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 25px;
+    border-radius: 25px;
+    background: var(--tb-teal);
+    color: var(--tb-white);
+}
+
+.tb-contact-card:nth-child(2) .tb-contact-icon {
+    background: var(--tb-yellow);
+    color: var(--tb-brown);
+}
+
+.tb-contact-card:nth-child(3) .tb-contact-icon {
+    background: var(--tb-terracotta);
+    color: var(--tb-white);
+}
+
+.tb-contact-card h3 {
+    margin: 0 0 15px;
+    color: var(--tb-teal);
+    font-size: 21px;
+    line-height: 1.5;
+}
+
+.tb-contact-card p {
+    margin: 0 0 25px;
+    color: var(--tb-text);
+    font-size: 14px;
+}
+
+.tb-contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: auto;
+}
+
+.tb-contact-actions .tb-secondary-button,
+.tb-contact-actions .tb-whatsapp-button {
+    font-size: 13px;
+}
+
+.tb-contact-actions button:disabled {
+    opacity: 0.55;
+    transform: none;
+}
+
+.tb-ordering-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.tb-ordering-grid .tb-learning-card {
+    padding: 40px 25px 30px;
+}
+
+.tb-ordering-grid .tb-learning-card h3 {
+    font-size: 22px;
+}
+
+.tb-ordering-grid .tb-learning-card p {
+    font-size: 14px;
+}
+
+/* ==========================================
+   UPDATED FOOTER
+========================================== */
+
+.tb-footer-grid-new {
+    grid-template-columns:
+        minmax(0, 1.4fr)
+        minmax(0, 0.8fr)
+        minmax(0, 1fr);
+    gap: 45px;
+}
+
+.tb-footer-links a {
+    line-height: 1.6;
+}
+
+/* ==========================================
+   DISABLED CONTACT BUTTONS
+========================================== */
+
+.tb-site .tb-secondary-button:disabled,
+.tb-site .tb-whatsapp-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .tb-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tb-contact-grid {
+        gap: 18px;
+    }
+
+    .tb-contact-card {
+        padding: 30px 20px;
+    }
+
+    .tb-footer-grid-new {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 850px) {
+
+    .tb-page-hero {
+        min-height: 360px;
+        padding: 65px 5%;
+    }
+
+    .tb-two-column-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tb-contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tb-contact-card {
+        width: 100%;
+        max-width: 650px;
+        margin: 0 auto;
+    }
+
+    .tb-guidance-panel {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+        padding: 30px;
+    }
+
+    .tb-guidance-content h3 {
+        text-align: center;
+    }
+
+    .tb-product-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+    }
+
+    .tb-product-detail-grid .tb-product-meta {
+        text-align: left;
+    }
+
+    .tb-product-detail-image {
+        min-height: 250px;
+    }
+
+    .tb-product-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tb-ordering-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tb-ordering-grid .tb-learning-card {
+        width: 100%;
+        max-width: 650px;
+        margin: 0 auto;
+    }
+
+}
+
+@media (max-width: 520px) {
+
+    .tb-page-hero {
+        min-height: auto;
+        padding: 55px 5%;
+    }
+
+    .tb-page-hero h1 {
+        font-size: 35px;
+        letter-spacing: -0.8px;
+    }
+
+    .tb-page-hero p {
+        font-size: 14px;
+    }
+
+    .tb-section-symbols {
+        gap: 15px;
+        margin: 25px auto;
+    }
+
+    .tb-section-symbols > div {
+        width: 70px;
+        height: 70px;
+        border-radius: 20px;
+    }
+
+    .tb-section-symbols svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .tb-product-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tb-product-card-content {
+        padding: 22px;
+    }
+
+    .tb-product-gallery {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tb-order-information {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tb-guidance-panel {
+        padding: 22px;
+    }
+
+    .tb-guidance-visual {
+        min-height: 230px;
+    }
+
+    .tb-guidance-circle {
+        width: 190px;
+        height: 190px;
+    }
+
+    .tb-check-list li {
+        font-size: 14px;
+    }
+
+    .tb-professional-note {
+        flex-direction: column;
+        padding: 25px;
+        text-align: center;
+    }
+
+    .tb-professional-note p {
+        font-size: 14px;
+    }
+
+    .tb-contact-card {
+        padding: 30px 22px;
+    }
+
+    .tb-contact-actions {
+        flex-direction: column;
+    }
+
+    .tb-contact-actions > a,
+    .tb-contact-actions > button {
+        width: 100%;
+    }
+
+    .tb-footer-grid-new {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tb-page-hero-content,
+    .tb-guidance-heart,
+    .tb-guidance-sparkle {
+        animation: none !important;
+    }
+
+}
