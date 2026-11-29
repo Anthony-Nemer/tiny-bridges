@@ -85,3 +85,14 @@ a:focus-visible {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-teal);
 }
+
+:root {
+    color-scheme: only light;
+}
+
+html,
+body,
+#root {
+    background-color: #f5f2ed;
+    color-scheme: only light;
+}
