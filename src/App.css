@@ -96,3 +96,37 @@ body,
     background-color: #f5f2ed;
     color-scheme: only light;
 }
+
+/* Prevent automatic browser dark mode */
+:root {
+    color-scheme: light;
+    color-scheme: only light;
+}
+
+html,
+body,
+#root {
+    color-scheme: only light;
+    background-color: #f5f2ed;
+}
+
+body {
+    color: #804121;
+}
+
+/* Preserve light theme when the device uses dark mode */
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: only light;
+    }
+
+    html,
+    body,
+    #root {
+        background-color: #f5f2ed;
+    }
+
+    body {
+        color: #804121;
+    }
+}
