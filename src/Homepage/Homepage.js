@@ -1,5 +1,4 @@
-
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import {
     Link,
@@ -38,6 +37,11 @@ import {
     FaWhatsapp
 } from 'react-icons/fa';
 
+import {
+    products,
+    productParentGuide
+} from './products';
+
 import './Homepage.css';
 
 // ==========================================
@@ -46,34 +50,45 @@ import './Homepage.css';
 
 const BRAND_NAME = 'Tiny Bridges';
 
+const SITE_DESCRIPTION =
+    'Playful learning kits with a parent guide, created by a speech-language pathologist.';
+
 const CONTACT = {
-    whatsapp: '',
-    email: '',
-    instagram: 'https://www.instagram.com/tinybridges.lb/?utm_source=ig_web_button_share_sheet',
+    whatsapp: '+961 70 904 798',
+    email: 'tinybridgeslb@gmail.com',
+    instagram: 'https://www.instagram.com/tinybridges.lb/',
     facebook: 'https://www.facebook.com/profile.php?id=61596697560708'
 };
 
+// Add real photo paths here when available.
+// Place your photos inside public/images/.
+
+const SITE_PHOTOS = {
+    founder: 'images/founder_pic.webp',
+    homeKit: 'images/essential-meghli.webp'
+};
+
+const TOOLS_PATH = '/educational-tools';
+
+function photoUrl(path) {
+    if (!path) return '';
+
+    if (/^https?:\/\//i.test(path)) {
+        return path;
+    }
+
+    return `${process.env.PUBLIC_URL || ''}/${path.replace(/^\/+/, '')}`;
+}
+
 const navigationLinks = [
-    {
-        label: 'Home',
-        href: '/'
-    },
-    {
-        label: 'About Us',
-        href: '/about-us'
-    },
-    {
-        label: 'Educational Tools',
-        href: '/educational-tools'
-    },
+    { label: 'Home', href: '/' },
+    { label: 'About Us', href: '/about-us' },
+    { label: 'Our Tools', href: TOOLS_PATH },
     {
         label: 'Our Educational Approach',
         href: '/our-educational-approach'
     },
-    {
-        label: 'Contact Us',
-        href: '/contact-us'
-    }
+    { label: 'Contact Us', href: '/contact-us' }
 ];
 
 // ==========================================
@@ -100,32 +115,6 @@ try {
 }
 
 // ==========================================
-// PRODUCT COLLECTION
-// ==========================================
-
-// Add actual products here when available.
-//
-// Product structure:
-// {
-//     id: '',
-//     name: '',
-//     image: '',
-//     description: '',
-//     overview: '',
-//     recommendedAge: '',
-//     educationalFocus: '',
-//     contents: [],
-//     contentsImages: [],
-//     learningObjectives: [],
-//     howToUse: '',
-//     price: '',
-//     availability: '',
-//     delivery: ''
-// }
-
-const products = [];
-
-// ==========================================
 // HOME PAGE DATA
 // ==========================================
 
@@ -134,7 +123,7 @@ const whyTinyBridges = [
         icon: Target,
         title: 'Thoughtfully Designed',
         description:
-            'Every activity has a purpose and is created to offer meaningful learning opportunities.'
+            'Every activity has a purpose and is created to offer opportunities to practice new skills.'
     },
     {
         icon: Heart,
@@ -244,8 +233,7 @@ const skills = [
     {
         icon: MessageCircle,
         title: 'Oral & Written Language',
-        description:
-            'Vocabulary, comprehension, and expression.',
+        description: 'Vocabulary, comprehension, and expression.',
         color: 'beige'
     },
     {
@@ -307,7 +295,7 @@ const orderingSteps = [
         icon: BookOpen,
         title: 'Confirm',
         description:
-            "We'll provide the details about pricing, availability, and delivery."
+            "We'll confirm availability, delivery time and cost."
     }
 ];
 
@@ -316,8 +304,7 @@ const orderingSteps = [
 // ==========================================
 
 export function PageSEO({
-    title = 'Tiny Bridges – Educational Tools',
-    description = 'At Tiny Bridges, we create interactive educational tools that turn learning into meaningful experiences through play, creativity, and exploration.'
+    title = 'Tiny Bridges – Our Tools'
 }) {
     useEffect(() => {
         document.title = title;
@@ -336,14 +323,19 @@ export function PageSEO({
             element.setAttribute('content', content);
         }
 
-        updateMeta('name', 'description', description);
+        updateMeta('name', 'description', SITE_DESCRIPTION);
         updateMeta('name', 'theme-color', '#3d6b6b');
+
         updateMeta('property', 'og:title', title);
-        updateMeta('property', 'og:description', description);
+        updateMeta('property', 'og:description', SITE_DESCRIPTION);
         updateMeta('property', 'og:site_name', BRAND_NAME);
         updateMeta('property', 'og:type', 'website');
 
-    }, [title, description]);
+        updateMeta('name', 'twitter:card', 'summary');
+        updateMeta('name', 'twitter:title', title);
+        updateMeta('name', 'twitter:description', SITE_DESCRIPTION);
+
+    }, [title]);
 
     return null;
 }
@@ -419,7 +411,7 @@ function BrandLogo({ onClick }) {
 }
 
 // ==========================================
-// SHARED NAVBAR
+// NAVBAR
 // ==========================================
 
 export function Navbar() {
@@ -460,17 +452,12 @@ export function Navbar() {
         window.addEventListener('keydown', handleKeyDown);
 
         return () => {
-            window.removeEventListener(
-                'keydown',
-                handleKeyDown
-            );
+            window.removeEventListener('keydown', handleKeyDown);
         };
     }, []);
 
     useEffect(() => {
-        const mediaQuery = window.matchMedia(
-            '(min-width: 951px)'
-        );
+        const mediaQuery = window.matchMedia('(min-width: 951px)');
 
         const handleChange = event => {
             if (event.matches) {
@@ -481,10 +468,7 @@ export function Navbar() {
         mediaQuery.addEventListener('change', handleChange);
 
         return () => {
-            mediaQuery.removeEventListener(
-                'change',
-                handleChange
-            );
+            mediaQuery.removeEventListener('change', handleChange);
         };
     }, []);
 
@@ -493,9 +477,7 @@ export function Navbar() {
             <div className="tb-announcement">
                 <Heart size={15} />
 
-                <span>
-                    Building Bridges Between Children and Learning.
-                </span>
+                <span>New: Meghli & Bûche Christmas kits</span>
 
                 <Heart size={15} />
             </div>
@@ -525,9 +507,7 @@ export function Navbar() {
                                 end={link.href === '/'}
                                 className={({ isActive }) =>
                                     `tb-nav-link ${
-                                        isActive
-                                            ? 'tb-nav-active'
-                                            : ''
+                                        isActive ? 'tb-nav-active' : ''
                                     }`
                                 }
                                 onClick={() => setMenuOpen(false)}
@@ -538,7 +518,7 @@ export function Navbar() {
                     </nav>
 
                     <Link
-                        to="/educational-tools"
+                        to={TOOLS_PATH}
                         className="tb-navbar-button"
                     >
                         <BookOpen size={19} />
@@ -548,20 +528,12 @@ export function Navbar() {
                     <button
                         type="button"
                         className="tb-mobile-menu-button"
-                        aria-label={
-                            menuOpen ? 'Close menu' : 'Open menu'
-                        }
+                        aria-label={menuOpen ? 'Close menu' : 'Open menu'}
                         aria-expanded={menuOpen}
                         aria-controls="tb-main-navigation"
-                        onClick={() =>
-                            setMenuOpen(previous => !previous)
-                        }
+                        onClick={() => setMenuOpen(previous => !previous)}
                     >
-                        {menuOpen ? (
-                            <X size={28} />
-                        ) : (
-                            <Menu size={28} />
-                        )}
+                        {menuOpen ? <X size={28} /> : <Menu size={28} />}
                     </button>
 
                 </div>
@@ -575,8 +547,8 @@ export function Navbar() {
 // ==========================================
 
 function ActionButton({
-    to = '/educational-tools',
-    children,
+    to = TOOLS_PATH,
+    children = 'Explore Our Tools',
     variant = 'primary'
 }) {
     return (
@@ -624,22 +596,30 @@ function ExternalButton({
     );
 }
 
+function getWhatsAppUrl(productName = '') {
+    const number = CONTACT.whatsapp.replace(/\D/g, '');
+
+    if (!/^[1-9]\d{6,14}$/.test(number)) {
+        return '';
+    }
+
+    const message = productName
+        ? `Hello! I would like to order the ${productName}.`
+        : '';
+
+    return `https://wa.me/${number}${
+        message ? `?text=${encodeURIComponent(message)}` : ''
+    }`;
+}
+
 export function WhatsAppButton({
     children = 'Contact Us on WhatsApp',
-    className = ''
+    className = '',
+    productName = ''
 }) {
-    const phoneNumber = CONTACT.whatsapp.replace(/\D/g, '');
-
-    const validPhoneNumber =
-        /^[1-9]\d{6,14}$/.test(phoneNumber);
-
     return (
         <ExternalButton
-            href={
-                validPhoneNumber
-                    ? `https://wa.me/${phoneNumber}`
-                    : ''
-            }
+            href={getWhatsAppUrl(productName)}
             icon={FaWhatsapp}
             className={`tb-whatsapp-button ${className}`}
         >
@@ -649,7 +629,7 @@ export function WhatsAppButton({
 }
 
 // ==========================================
-// REUSABLE SECTION COMPONENTS
+// REUSABLE SECTIONS
 // ==========================================
 
 function SectionHeading({
@@ -691,9 +671,7 @@ function Section({
     return (
         <section
             id={id}
-            className={`tb-section ${
-                beige ? 'tb-beige-section' : ''
-            }`}
+            className={`tb-section ${beige ? 'tb-beige-section' : ''}`}
         >
             <div className="tb-content-container">
                 {(title || highlight) && (
@@ -722,18 +700,15 @@ function Paragraphs({ items }) {
     );
 }
 
-function InformationCards({
-    items,
-    className = ''
-}) {
+function InformationCards({ items, className = '' }) {
     return (
         <div className={`tb-information-grid ${className}`}>
-            {items.map((item, index) => {
+            {items.map(item => {
                 const Icon = item.icon;
 
                 return (
                     <article
-                        key={index}
+                        key={item.title}
                         className="tb-information-card"
                     >
                         <div className="tb-information-icon">
@@ -765,10 +740,7 @@ function IllustratedCards({ items }) {
                         >
                             <div className="tb-card-circle" />
 
-                            <Icon
-                                size={65}
-                                strokeWidth={1.5}
-                            />
+                            <Icon size={65} strokeWidth={1.5} />
 
                             <Sparkles
                                 className="tb-card-sparkle"
@@ -787,7 +759,7 @@ function IllustratedCards({ items }) {
     );
 }
 
-function CheckList({ items }) {
+function CheckList({ items = [] }) {
     return (
         <ul className="tb-check-list">
             {items.map((item, index) => (
@@ -801,7 +773,7 @@ function CheckList({ items }) {
 }
 
 // ==========================================
-// SHARED INNER PAGE HERO
+// INNER PAGE HERO
 // ==========================================
 
 function PageHero({
@@ -814,10 +786,7 @@ function PageHero({
     return (
         <section className="tb-page-hero">
 
-            <PageSEO
-                title={`${page} | Tiny Bridges`}
-                description={paragraphs[0]}
-            />
+            <PageSEO title={`${page} | Tiny Bridges`} />
 
             <div className="tb-temporary-decoration tb-decoration-one" />
             <div className="tb-temporary-decoration tb-decoration-two" />
@@ -831,10 +800,7 @@ function PageHero({
 
                 <h1>
                     {title}
-
-                    {highlight && (
-                        <span>{highlight}</span>
-                    )}
+                    {highlight && <span>{highlight}</span>}
                 </h1>
 
                 {paragraphs.map((paragraph, index) => (
@@ -847,14 +813,10 @@ function PageHero({
 }
 
 // ==========================================
-// SHARED CALL TO ACTION
+// CALL TO ACTION
 // ==========================================
 
-function CallToAction({
-    title,
-    description,
-    children
-}) {
+function CallToAction({ title, description, children }) {
     return (
         <section className="tb-cta">
 
@@ -862,35 +824,26 @@ function CallToAction({
             <div className="tb-cta-decoration tb-cta-decoration-two" />
 
             <div className="tb-cta-content">
-
-                <Sparkles
-                    size={42}
-                    className="tb-cta-icon"
-                />
+                <Sparkles size={42} className="tb-cta-icon" />
 
                 <h2>{title}</h2>
-
                 <p>{description}</p>
 
                 <div className="tb-button-group tb-cta-buttons">
                     {children}
                 </div>
-
             </div>
         </section>
     );
 }
 
 // ==========================================
-// ORIGINAL HERO ILLUSTRATION
+// BRIDGE ILLUSTRATION
 // ==========================================
 
 function HeroIllustration() {
     return (
-        <div
-            className="tb-hero-visual"
-            aria-hidden="true"
-        >
+        <div className="tb-hero-visual" aria-hidden="true">
             <div className="tb-visual-background" />
             <div className="tb-visual-dotted-circle" />
 
@@ -958,17 +911,9 @@ function HeroIllustration() {
                 />
             </svg>
 
-            <div className="tb-alphabet-block tb-block-a">
-                A
-            </div>
-
-            <div className="tb-alphabet-block tb-block-b">
-                B
-            </div>
-
-            <div className="tb-alphabet-block tb-block-c">
-                C
-            </div>
+            <div className="tb-alphabet-block tb-block-a">A</div>
+            <div className="tb-alphabet-block tb-block-b">B</div>
+            <div className="tb-alphabet-block tb-block-c">C</div>
         </div>
     );
 }
@@ -979,10 +924,7 @@ function HeroIllustration() {
 
 function FounderIllustration() {
     return (
-        <div
-            className="tb-about-visual"
-            aria-hidden="true"
-        >
+        <div className="tb-about-visual" aria-hidden="true">
             <div className="tb-about-circle" />
 
             <Heart
@@ -1021,8 +963,6 @@ function Homepage() {
 
             <PageSEO />
 
-            {/* SECTION 1 - HERO */}
-
             <section className="tb-hero">
 
                 <div className="tb-hero-circle tb-hero-circle-one" />
@@ -1046,17 +986,13 @@ function Homepage() {
                         </h1>
 
                         <p className="tb-hero-description">
-                            At Tiny Bridges, we create interactive
-                            educational tools that turn learning into
-                            meaningful experiences through play,
-                            creativity, and exploration.
+                            At Tiny Bridges, we create interactive educational
+                            tools that turn learning into hands-on experiences
+                            through play, creativity, and exploration.
                         </p>
 
                         <div className="tb-button-group">
-
-                            <ActionButton>
-                                Explore Our Educational Tools
-                            </ActionButton>
+                            <ActionButton />
 
                             <ActionButton
                                 to="/about-us"
@@ -1064,21 +1000,17 @@ function Homepage() {
                             >
                                 Our Story
                             </ActionButton>
-
                         </div>
 
                         <div className="tb-hero-message">
-
                             <div className="tb-small-heart">
                                 <Heart size={20} />
                             </div>
 
                             <span>
-                                Because every child deserves the
-                                opportunity to discover, learn,
-                                and grow in their own way.
+                                Because every child deserves the opportunity
+                                to discover, learn, and grow in their own way.
                             </span>
-
                         </div>
 
                     </div>
@@ -1097,8 +1029,6 @@ function Homepage() {
 
             </section>
 
-            {/* SECTION 2 - INTRODUCING TINY BRIDGES */}
-
             <Section
                 id="introducing"
                 eyebrow="Introducing Tiny Bridges"
@@ -1114,13 +1044,11 @@ function Homepage() {
                 />
             </Section>
 
-            {/* SECTION 3 - OUR EDUCATIONAL TOOLS */}
-
             <Section
                 id="educational-tools"
-                eyebrow="Our Educational Tools"
+                eyebrow="Our Tools"
                 title="Little Tools."
-                highlight="Meaningful Learning Experiences."
+                highlight="Big Discoveries."
                 icon={BookOpen}
                 beige
             >
@@ -1131,21 +1059,26 @@ function Homepage() {
                     ]}
                 />
 
-                <div className="tb-section-symbols" aria-hidden="true">
-                    <div><Puzzle size={42} /></div>
-                    <div><BookOpen size={42} /></div>
-                    <div><Lightbulb size={42} /></div>
-                    <div><MessageCircle size={42} /></div>
-                </div>
+                {SITE_PHOTOS.homeKit ? (
+                    <img
+                        className="tb-home-kit-photo"
+                        src={photoUrl(SITE_PHOTOS.homeKit)}
+                        alt="Tiny Bridges learning kits"
+                        loading="lazy"
+                    />
+                ) : (
+                    <div className="tb-section-symbols" aria-hidden="true">
+                        <div><Puzzle size={42} /></div>
+                        <div><BookOpen size={42} /></div>
+                        <div><Lightbulb size={42} /></div>
+                        <div><MessageCircle size={42} /></div>
+                    </div>
+                )}
 
                 <div className="tb-section-action">
-                    <ActionButton>
-                        Discover Our Tools
-                    </ActionButton>
+                    <ActionButton />
                 </div>
             </Section>
-
-            {/* SECTION 4 - WHY TINY BRIDGES */}
 
             <Section
                 eyebrow="Why Tiny Bridges?"
@@ -1165,15 +1098,11 @@ function Homepage() {
                 </div>
             </Section>
 
-            {/* SECTION 5 - FINAL CTA */}
-
             <CallToAction
                 title="Every Little Step Can Lead to a Big Discovery."
                 description="Explore our educational tools and find new ways to make learning part of your child's everyday world."
             >
-                <ActionButton variant="yellow">
-                    Explore Our Tools
-                </ActionButton>
+                <ActionButton variant="yellow" />
 
                 <Link
                     to="/contact-us"
@@ -1196,8 +1125,6 @@ export function AboutUs() {
     return (
         <main className="tb-inner-page">
 
-            {/* SECTION 1 - INTRODUCTION */}
-
             <PageHero
                 page="About Us"
                 title="A Little Idea."
@@ -1205,11 +1132,9 @@ export function AboutUs() {
                 icon={Heart}
                 paragraphs={[
                     'Tiny Bridges was born from a simple belief: every child deserves learning experiences that recognize their individuality.',
-                    'We create interactive educational tools that bring together professional insight, creativity, and purposeful play, helping children explore and connect with learning in meaningful ways.'
+                    'We create interactive educational tools that bring together professional insight, creativity, and hands-on play, helping children explore and connect with learning.'
                 ]}
             />
-
-            {/* SECTION 2 - OUR STORY */}
 
             <Section
                 eyebrow="Our Story"
@@ -1221,12 +1146,10 @@ export function AboutUs() {
                     items={[
                         'Through years of working with children in clinical and educational settings, we recognized how differently children approach learning. Each child has their own strengths, interests, challenges, and ways of understanding the world.',
                         'This inspired the idea behind Tiny Bridges: creating educational tools that offer children different ways to explore, participate, and learn.',
-                        'What began as a desire to make learning more engaging grew into a brand built around connection, inclusion, and meaningful learning experiences.'
+                        'What began as a desire to make learning more engaging grew into a brand built around connection, inclusion, and purposeful play.'
                     ]}
                 />
             </Section>
-
-            {/* SECTION 3 - WHY THE NAME TINY BRIDGES */}
 
             <Section
                 eyebrow="Why the Name Tiny Bridges?"
@@ -1236,58 +1159,41 @@ export function AboutUs() {
                 beige
             >
                 <div className="tb-about-container">
-
                     <HeroIllustration />
 
                     <div className="tb-about-content">
 
                         <p>
-                            A bridge connects two places and
-                            creates a path where one did not
-                            exist before.
+                            A bridge connects two places and creates
+                            a path where one did not exist before.
                         </p>
 
                         <p>
-                            For us, Tiny Bridges represents
-                            the connections we want to build:
+                            For us, Tiny Bridges represents the
+                            connections we want to build:
                         </p>
 
                         <CheckList items={bridgeConnections} />
 
                         <p>
-                            We believe that small steps and
-                            meaningful experiences can open
-                            the way to big discoveries.
+                            We believe that small steps and shared
+                            experiences can open the way to big discoveries.
                         </p>
 
                     </div>
-
                 </div>
             </Section>
 
-            {/* SECTION 4 - VISION & MISSION */}
-
-            <Section
-                title="Our Vision & Mission"
-                icon={Target}
-            >
+            <Section title="Our Vision & Mission" icon={Target}>
                 <InformationCards
                     items={visionAndMission}
                     className="tb-two-column-grid"
                 />
             </Section>
 
-            {/* SECTION 5 - OUR VALUES */}
-
-            <Section
-                title="Our Values"
-                icon={Heart}
-                beige
-            >
+            <Section title="Our Values" icon={Heart} beige>
                 <InformationCards items={brandValues} />
             </Section>
-
-            {/* SECTION 6 - THE FOUNDER */}
 
             <Section
                 eyebrow="The Founder"
@@ -1297,33 +1203,42 @@ export function AboutUs() {
             >
                 <div className="tb-about-container">
 
-                    <FounderIllustration />
+                    {SITE_PHOTOS.founder ? (
+                        <img
+                            className="tb-founder-photo"
+                            src={photoUrl(SITE_PHOTOS.founder)}
+                            alt="Perla Nemer, founder of Tiny Bridges"
+                            loading="lazy"
+                        />
+                    ) : (
+                        <FounderIllustration />
+                    )}
 
                     <div className="tb-about-content">
 
+                        <h3 className="tb-founder-name">
+                            Perla Nemer
+                        </h3>
+
                         <p>
-                            Tiny Bridges was founded by a
-                            Speech-Language Pathologist with a
+                            Tiny Bridges was founded by Perla Nemer,
+                            a Speech-Language Pathologist with a
                             Master's degree in Speech-Language
-                            Pathology and a Bachelor's degree
-                            in Psychology.
+                            Pathology and a Bachelor's degree in Psychology.
                         </p>
 
                         <p>
-                            With years of experience working
-                            with children across clinical and
-                            educational settings, the founder
-                            brings an understanding of
-                            communication, child development,
-                            and diverse learning needs to the
-                            creation of Tiny Bridges'
+                            With years of experience working with children
+                            across clinical and educational settings,
+                            the founder brings an understanding of
+                            communication, child development, and diverse
+                            learning needs to the creation of Tiny Bridges'
                             educational tools.
                         </p>
 
                         <p>
-                            This professional background,
-                            combined with a passion for
-                            creativity and learning, shapes
+                            This professional background, combined with
+                            a passion for creativity and learning, shapes
                             the thinking behind the brand.
                         </p>
 
@@ -1334,19 +1249,13 @@ export function AboutUs() {
 
                     <article className="tb-expertise-card">
                         <GraduationCap size={36} />
-
                         <strong>Master's Degree</strong>
-
-                        <span>
-                            Speech-Language Pathology
-                        </span>
+                        <span>Speech-Language Pathology</span>
                     </article>
 
                     <article className="tb-expertise-card">
                         <Brain size={36} />
-
                         <strong>Bachelor's Degree</strong>
-
                         <span>Psychology</span>
                     </article>
 
@@ -1354,6 +1263,48 @@ export function AboutUs() {
             </Section>
 
         </main>
+    );
+}
+
+// ==========================================
+// SHARED PRODUCT INFORMATION
+// ==========================================
+
+function ProductFacts({ product }) {
+    return (
+        <>
+            <div className="tb-kit-facts">
+                <span>
+                    <strong>Language:</strong> {product.language}
+                </span>
+
+                <span>
+                    {product.activityCount} activities
+                </span>
+            </div>
+
+            <div className="tb-product-meta">
+
+                <div>
+                    <Users size={19} />
+
+                    <span>
+                        <strong>Recommended Age</strong>
+                        {product.recommendedAge}
+                    </span>
+                </div>
+
+                <div>
+                    <Target size={19} />
+
+                    <span>
+                        <strong>Main Educational Focus</strong>
+                        {product.educationalFocus}
+                    </span>
+                </div>
+
+            </div>
+        </>
     );
 }
 
@@ -1367,11 +1318,11 @@ function ProductCard({ product }) {
 
             {product.image && (
                 <Link
-                    to={`/educational-tools/${product.id}`}
+                    to={`${TOOLS_PATH}/${product.id}`}
                     className="tb-product-image"
                 >
                     <img
-                        src={product.image}
+                        src={photoUrl(product.image)}
                         alt={product.name}
                         loading="lazy"
                     />
@@ -1381,37 +1332,30 @@ function ProductCard({ product }) {
             <div className="tb-product-card-content">
 
                 <h3>{product.name}</h3>
-
                 <p>{product.description}</p>
 
-                <div className="tb-product-meta">
+                <ProductFacts product={product} />
 
-                    <div>
-                        <Users size={19} />
+                {product.price && (
+                    <p className="tb-kit-price">
+                        {product.price}
+                    </p>
+                )}
 
-                        <span>
-                            <strong>Recommended Age</strong>
-                            {product.recommendedAge}
-                        </span>
-                    </div>
+                <div className="tb-product-actions">
 
-                    <div>
-                        <Target size={19} />
+                    <ActionButton
+                        to={`${TOOLS_PATH}/${product.id}`}
+                        variant="secondary"
+                    >
+                        Discover More
+                    </ActionButton>
 
-                        <span>
-                            <strong>Main Educational Focus</strong>
-                            {product.educationalFocus}
-                        </span>
-                    </div>
+                    <WhatsAppButton productName={product.name}>
+                        Order on WhatsApp
+                    </WhatsAppButton>
 
                 </div>
-
-                <ActionButton
-                    to={`/educational-tools/${product.id}`}
-                    variant="secondary"
-                >
-                    Discover More
-                </ActionButton>
 
             </div>
         </article>
@@ -1419,27 +1363,23 @@ function ProductCard({ product }) {
 }
 
 // ==========================================
-// PAGE 3 - EDUCATIONAL TOOLS
+// PAGE 3 - OUR TOOLS
 // ==========================================
 
 export function EducationalTools() {
     return (
         <main className="tb-inner-page">
 
-            {/* SECTION 1 - INTRODUCTION */}
-
             <PageHero
-                page="Educational Tools"
-                title="Discover Our"
-                highlight="Educational Tools."
+                page="Our Tools"
+                title="Discover"
+                highlight="Our Tools."
                 icon={BookOpen}
                 paragraphs={[
                     'Explore interactive kits, games, and activities designed to bring learning to life through play, creativity, and hands-on experiences.',
-                    'Each tool offers a unique learning experience, built around meaningful themes and specific educational objectives.'
+                    'Each tool offers a unique learning experience, built around engaging themes and specific educational objectives.'
                 ]}
             />
-
-            {/* SECTION 2 - OUR COLLECTION */}
 
             <Section
                 eyebrow="Our Collection"
@@ -1449,42 +1389,26 @@ export function EducationalTools() {
             >
                 <Paragraphs
                     items={[
-                        "Discover our collection of educational tools and find an experience that matches your child's interests and learning journey."
+                        'Our Christmas Arabic learning kits are designed for ages 6–8 (Meghli) and 9–12 (Bûche). Every kit includes a Parent Guide.',
+                        'Essential kits include 9 interactive activities. Extended kits include all 9 Essential activities plus 4 extra activities for Meghli (13 total) or 5 for Bûche (14 total).'
                     ]}
                 />
 
-                {products.length > 0 ? (
-                    <div className="tb-product-grid">
-                        {products.map(product => (
-                            <ProductCard
-                                key={product.id}
-                                product={product}
-                            />
-                        ))}
-                    </div>
-                ) : (
-                    <div
-                        className="tb-empty-collection"
-                        aria-hidden="true"
-                    >
-                        <div className="tb-section-symbols">
-                            <div><BookOpen size={42} /></div>
-                            <div><Puzzle size={42} /></div>
-                            <div><Sparkles size={42} /></div>
-                        </div>
-                    </div>
-                )}
+                <div className="tb-product-grid">
+                    {products.map(product => (
+                        <ProductCard
+                            key={product.id}
+                            product={product}
+                        />
+                    ))}
+                </div>
             </Section>
-
-            {/* SECTION 4 - FINAL CTA */}
 
             <CallToAction
                 title="Have a Question About Our Tools?"
                 description="We're here to help you discover more about our products and their activities."
             >
-                <WhatsAppButton>
-                    Contact Us on WhatsApp
-                </WhatsAppButton>
+                <WhatsAppButton />
             </CallToAction>
 
         </main>
@@ -1492,7 +1416,7 @@ export function EducationalTools() {
 }
 
 // ==========================================
-// INDIVIDUAL PRODUCT DETAILS PAGE
+// INDIVIDUAL PRODUCT DETAILS
 // ==========================================
 
 export function ProductDetails() {
@@ -1503,33 +1427,22 @@ export function ProductDetails() {
     );
 
     if (!product) {
-        return (
-            <Navigate
-                to="/educational-tools"
-                replace
-            />
-        );
+        return <Navigate to={TOOLS_PATH} replace />;
     }
 
     return (
         <main className="tb-inner-page">
 
-            <PageSEO
-                title={`${product.name} | Tiny Bridges`}
-                description={product.description}
-            />
-
-            {/* PRODUCT OVERVIEW */}
+            <PageSEO title={`${product.name} | Tiny Bridges`} />
 
             <section className="tb-section">
-
                 <div className="tb-content-container">
 
                     <Link
-                        to="/educational-tools"
+                        to={TOOLS_PATH}
                         className="tb-text-link tb-back-link"
                     >
-                        ← Educational Tools
+                        ← Explore Our Tools
                     </Link>
 
                     <div className="tb-product-detail-grid">
@@ -1537,7 +1450,7 @@ export function ProductDetails() {
                         {product.image && (
                             <div className="tb-product-detail-image">
                                 <img
-                                    src={product.image}
+                                    src={photoUrl(product.image)}
                                     alt={product.name}
                                 />
                             </div>
@@ -1553,87 +1466,61 @@ export function ProductDetails() {
                                 Product Overview
                             </h2>
 
-                            <p>
-                                {product.overview ||
-                                    product.description}
-                            </p>
+                            {product.overview.map((paragraph, index) => (
+                                <p key={index}>{paragraph}</p>
+                            ))}
 
-                            <div className="tb-product-meta">
+                            <ProductFacts product={product} />
 
-                                <div>
-                                    <Users size={22} />
-
-                                    <span>
-                                        <strong>
-                                            Recommended Age
-                                        </strong>
-
-                                        {product.recommendedAge}
-                                    </span>
-                                </div>
-
-                                <div>
-                                    <Target size={22} />
-
-                                    <span>
-                                        <strong>
-                                            Main Educational Focus
-                                        </strong>
-
-                                        {product.educationalFocus}
-                                    </span>
-                                </div>
-
-                            </div>
-
-                            <WhatsAppButton>
-                                Inquire or Order via WhatsApp
+                            <WhatsAppButton productName={product.name}>
+                                Order on WhatsApp
                             </WhatsAppButton>
 
                         </div>
+
                     </div>
+
                 </div>
             </section>
-
-            {/* WHAT'S INSIDE */}
 
             <Section
                 title="What's Inside?"
                 icon={Puzzle}
                 beige
             >
-                {product.contentsImages?.length > 0 && (
+                {product.contentsImages.length > 0 && (
                     <div className="tb-product-gallery">
-                        {product.contentsImages.map(
-                            (image, index) => (
-                                <img
-                                    key={index}
-                                    src={image}
-                                    alt={`${product.name} - ${index + 1}`}
-                                    loading="lazy"
-                                />
-                            )
-                        )}
+                        {product.contentsImages.map((image, index) => (
+                            <img
+                                key={index}
+                                src={photoUrl(image)}
+                                alt={`${product.name} - ${index + 1}`}
+                                loading="lazy"
+                            />
+                        ))}
                     </div>
                 )}
 
-                <CheckList
-                    items={product.contents || []}
-                />
+                <CheckList items={product.contents} />
+
+                <Paragraphs items={[product.reuse, product.note]} />
             </Section>
 
-            {/* LEARNING OBJECTIVES */}
+            {product.extraActivities.length > 0 && (
+                <Section
+                    title={`${product.extraActivities.length} Extra Activities`}
+                    icon={Puzzle}
+                >
+                    <CheckList items={product.extraActivities} />
+                </Section>
+            )}
 
             <Section
-                title="Learning Objectives"
+                title="Opportunities to Practice"
                 icon={Target}
             >
-                <CheckList
-                    items={product.learningObjectives || []}
-                />
+                <CheckList items={product.learningObjectives} />
             </Section>
-
-            {/* HOW TO USE IT */}
 
             <Section
                 title="How to Use It"
@@ -1641,11 +1528,13 @@ export function ProductDetails() {
                 beige
             >
                 <Paragraphs
-                    items={[product.howToUse]}
+                    items={[
+                        "You don't need to be a specialist to support your child. Every kit includes a Parent Guide with step-by-step instructions for the activities."
+                    ]}
                 />
-            </Section>
 
-            {/* ORDERING INFORMATION */}
+                <CheckList items={productParentGuide} />
+            </Section>
 
             <Section
                 title="Ordering Information"
@@ -1655,24 +1544,27 @@ export function ProductDetails() {
 
                     <div>
                         <strong>Price</strong>
-                        <p>{product.price}</p>
+                        <p>{product.price || 'Ask on WhatsApp'}</p>
                     </div>
 
                     <div>
                         <strong>Availability</strong>
-                        <p>{product.availability}</p>
+                        <p>{product.availability || 'Confirm on WhatsApp'}</p>
                     </div>
 
                     <div>
                         <strong>Delivery</strong>
-                        <p>{product.delivery}</p>
+                        <p>
+                            {product.delivery ||
+                                'Confirm delivery time and cost on WhatsApp'}
+                        </p>
                     </div>
 
                 </div>
 
                 <div className="tb-section-action">
-                    <WhatsAppButton>
-                        Inquire or Order via WhatsApp
+                    <WhatsAppButton productName={product.name}>
+                        Order on WhatsApp
                     </WhatsAppButton>
                 </div>
             </Section>
@@ -1689,8 +1581,6 @@ export function EducationalApproach() {
     return (
         <main className="tb-inner-page">
 
-            {/* SECTION 1 - INTRODUCTION */}
-
             <PageHero
                 page="Our Educational Approach"
                 title="Learning Is a Journey,"
@@ -1701,8 +1591,6 @@ export function EducationalApproach() {
                     'At Tiny Bridges, we bring together play and purposeful activities to create engaging learning experiences that encourage children to think, communicate, experiment, and discover.'
                 ]}
             />
-
-            {/* SECTION 2 - EDUCATIONAL PRINCIPLES */}
 
             <Section
                 eyebrow="Our Educational Principles"
@@ -1715,12 +1603,10 @@ export function EducationalApproach() {
                 />
             </Section>
 
-            {/* SECTION 3 - SKILLS WE AIM TO SUPPORT */}
-
             <Section
                 eyebrow="Skills We Aim to Support"
                 title="Different Skills."
-                highlight="Meaningful Experiences."
+                highlight="New Discoveries."
                 icon={Brain}
                 beige
             >
@@ -1738,8 +1624,6 @@ export function EducationalApproach() {
                 </p>
             </Section>
 
-            {/* SECTION 4 - LEARNING TOGETHER */}
-
             <Section
                 id="for-parents"
                 eyebrow="Learning Together"
@@ -1749,8 +1633,8 @@ export function EducationalApproach() {
             >
                 <Paragraphs
                     items={[
-                        'We believe that parents play an important role in creating meaningful learning experiences at home.',
-                        "That's why every Tiny Bridges kit includes a Parent Guidance Booklet, designed to help parents make the most of the materials and support their children throughout the activities."
+                        'We believe that parents play an important role in creating shared learning experiences at home.',
+                        "That's why every Tiny Bridges kit includes a Parent Guide, designed to help parents make the most of the materials and support their children throughout the activities."
                     ]}
                 />
 
@@ -1759,10 +1643,7 @@ export function EducationalApproach() {
                     <div className="tb-guidance-visual">
                         <div className="tb-guidance-circle" />
 
-                        <BookOpen
-                            size={110}
-                            strokeWidth={1.4}
-                        />
+                        <BookOpen size={110} strokeWidth={1.4} />
 
                         <Heart
                             className="tb-guidance-heart"
@@ -1778,9 +1659,8 @@ export function EducationalApproach() {
 
                     <div className="tb-guidance-content">
 
-                        <h3>Parent Guidance Booklet</h3>
-
-                        <p>The booklet provides:</p>
+                        <h3>Parent Guide</h3>
+                        <p>The Parent Guide provides:</p>
 
                         <CheckList items={parentGuidance} />
 
@@ -1788,14 +1668,12 @@ export function EducationalApproach() {
                 </div>
 
                 <p className="tb-section-closing">
-                    You don't need to be a specialist. Our
-                    guidance helps you feel more confident
-                    in supporting your child while making
-                    learning an enjoyable shared experience.
+                    You don't need to be a specialist. Our guidance
+                    helps you feel more confident in supporting your
+                    child while making learning an enjoyable shared
+                    experience.
                 </p>
             </Section>
-
-            {/* SECTION 5 - FOR PROFESSIONALS */}
 
             <Section
                 id="for-professionals"
@@ -1812,26 +1690,24 @@ export function EducationalApproach() {
                 />
 
                 <div className="tb-professional-note">
+
                     <Heart size={27} />
 
                     <p>
-                        They are designed to complement
-                        educational and learning experiences,
-                        not replace individualized assessment
-                        or professional intervention.
+                        They are designed to complement educational
+                        and learning experiences, not replace
+                        individualized assessment or professional
+                        intervention.
                     </p>
+
                 </div>
             </Section>
 
-            {/* FINAL CTA */}
-
             <CallToAction
                 title="Discover Learning Through a Different Perspective."
-                description="Explore our educational tools and find new ways to encourage curiosity, interaction, and meaningful learning."
+                description="Explore our educational tools and find new ways to encourage curiosity, interaction, and exploration."
             >
-                <ActionButton variant="yellow">
-                    Explore Our Educational Tools
-                </ActionButton>
+                <ActionButton variant="yellow" />
             </CallToAction>
 
         </main>
@@ -1846,20 +1722,15 @@ export function ContactUs() {
     return (
         <main className="tb-inner-page">
 
-            {/* SECTION 1 - INTRODUCTION */}
-
             <PageHero
                 page="Contact Us"
                 title="Let's Build a"
                 highlight="Bridge Together."
                 icon={MessageCircle}
                 paragraphs={[
-                    "Have a question about our educational tools, need more information, or wish to place an order? We'd be happy to hear from you.",
-                    "Whether you're a parent exploring new learning experiences for your child or a professional interested in our tools, feel free to get in touch."
+                    'Get in touch for kit recommendations, orders, professional inquiries or collaborations.'
                 ]}
             />
-
-            {/* SECTION 2 - GET IN TOUCH */}
 
             <Section
                 eyebrow="Get in Touch"
@@ -1869,17 +1740,13 @@ export function ContactUs() {
             >
                 <div className="tb-contact-grid">
 
-                    {/* WHATSAPP */}
-
                     <article className="tb-contact-card">
 
                         <div className="tb-contact-icon">
                             <FaWhatsapp size={38} />
                         </div>
 
-                        <h3>
-                            WhatsApp – Product Inquiries & Orders
-                        </h3>
+                        <h3>WhatsApp – Product Inquiries & Orders</h3>
 
                         <p>
                             For questions about our products,
@@ -1895,23 +1762,18 @@ export function ContactUs() {
 
                     </article>
 
-                    {/* EMAIL */}
-
                     <article className="tb-contact-card">
 
                         <div className="tb-contact-icon">
                             <Mail size={38} />
                         </div>
 
-                        <h3>
-                            Email – General Inquiries & Collaborations
-                        </h3>
+                        <h3>Email – General Inquiries & Collaborations</h3>
 
                         <p>
-                            For general questions, professional
-                            inquiries, or collaboration
-                            opportunities, you can reach us
-                            by email.
+                            For general questions, professional inquiries,
+                            or collaboration opportunities, you can reach
+                            us by email.
                         </p>
 
                         <div className="tb-contact-actions">
@@ -1929,22 +1791,17 @@ export function ContactUs() {
 
                     </article>
 
-                    {/* SOCIAL MEDIA */}
-
                     <article className="tb-contact-card">
 
                         <div className="tb-contact-icon">
                             <FaInstagram size={36} />
                         </div>
 
-                        <h3>
-                            Social Media – Stay Connected
-                        </h3>
+                        <h3>Social Media – Stay Connected</h3>
 
                         <p>
-                            Follow Tiny Bridges on Instagram
-                            and Facebook for updates, new
-                            products, activities, and ideas.
+                            Follow Tiny Bridges on Instagram and Facebook
+                            for updates, new products, activities, and ideas.
                         </p>
 
                         <div className="tb-contact-actions">
@@ -1969,8 +1826,6 @@ export function ContactUs() {
 
                 </div>
             </Section>
-
-            {/* SECTION 3 - HOW TO ORDER */}
 
             <Section
                 eyebrow="How to Order"
@@ -1998,9 +1853,7 @@ export function ContactUs() {
                                 </div>
 
                                 <h3>{step.title}</h3>
-
                                 <p>{step.description}</p>
-
                             </article>
                         );
                     })}
@@ -2008,15 +1861,11 @@ export function ContactUs() {
                 </div>
             </Section>
 
-            {/* FINAL CTA */}
-
             <CallToAction
                 title="Every Little Connection Matters."
                 description="We look forward to being part of your child's learning journey."
             >
-                <ActionButton variant="yellow">
-                    Explore Our Educational Tools
-                </ActionButton>
+                <ActionButton variant="yellow" />
             </CallToAction>
 
         </main>
@@ -2024,14 +1873,10 @@ export function ContactUs() {
 }
 
 // ==========================================
-// FOOTER SOCIAL LINK
+// FOOTER SOCIAL LINKS
 // ==========================================
 
-function SocialLink({
-    icon: Icon,
-    label,
-    href
-}) {
+function SocialLink({ icon: Icon, label, href }) {
     if (!href) {
         return (
             <span
@@ -2062,34 +1907,16 @@ function SocialLink({
 // ==========================================
 
 export function Footer() {
-    const phoneNumber =
-        CONTACT.whatsapp.replace(/\D/g, '');
-
-    const validPhoneNumber =
-        /^[1-9]\d{6,14}$/.test(phoneNumber);
-
     return (
         <footer className="tb-footer">
 
             <div className="tb-footer-grid tb-footer-grid-new">
 
-                {/* BRAND */}
-
                 <div className="tb-footer-brand">
 
                     <BrandLogo />
 
-                    <p>
-                        At Tiny Bridges, we create interactive
-                        educational tools that turn learning
-                        into meaningful experiences through
-                        play, creativity, and exploration.
-                    </p>
-
-                    <p className="tb-footer-statement">
-                        Every Child Learns Differently.
-                        Every Child Deserves a Bridge.
-                    </p>
+                    <p>Playful learning kits with a Parent Guide.</p>
 
                     <div className="tb-footer-socials">
 
@@ -2108,11 +1935,7 @@ export function Footer() {
                         <SocialLink
                             icon={FaWhatsapp}
                             label="WhatsApp"
-                            href={
-                                validPhoneNumber
-                                    ? `https://wa.me/${phoneNumber}`
-                                    : ''
-                            }
+                            href={getWhatsAppUrl()}
                         />
 
                         <SocialLink
@@ -2127,8 +1950,6 @@ export function Footer() {
 
                     </div>
                 </div>
-
-                {/* WEBSITE PAGES */}
 
                 <div className="tb-footer-links">
 
@@ -2145,18 +1966,9 @@ export function Footer() {
 
                 </div>
 
-                {/* CONTACT */}
-
                 <div className="tb-footer-contact">
 
                     <h3>Contact Us</h3>
-
-                    <p>
-                        Have a question about our educational
-                        tools, need more information, or wish
-                        to place an order? We'd be happy to
-                        hear from you.
-                    </p>
 
                     <WhatsAppButton>
                         Chat with Us on WhatsApp
@@ -2173,20 +1985,15 @@ export function Footer() {
                     )}
 
                 </div>
+
             </div>
 
             <div className="tb-footer-bottom">
-
                 <span>
                     © {new Date().getFullYear()} Tiny Bridges.
                 </span>
-
-                <span className="tb-footer-love">
-                    <Heart size={15} />
-                    Every Little Connection Matters.
-                </span>
-
             </div>
+
         </footer>
     );
 }
