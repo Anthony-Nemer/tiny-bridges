@@ -3,7 +3,7 @@
 // ==========================================
 
 const commonContents = [
-    "A Parent Guide",
+    "A FREE Parent Guide",
     "A laminated double-sided recipe board: ingredients and utensils on the front, recipe steps on the back",
     "Laminated ingredient cards: picture on the front, name on the back",
     "Laminated recipe step cards, written in Modern Standard Arabic",
